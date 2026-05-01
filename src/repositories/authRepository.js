@@ -7,7 +7,7 @@ async function findByUsername(username) {
     .eq('username', username)
     .single();
 
-  if (error) return null;
+  if (error) { console.error('[authRepository] Supabase error:', error.message, error.code); return null; }
   return data;
 }
 
